@@ -1,0 +1,9 @@
+[package]
+name = "metrrguard-engine"
+description = "DNS filter engine for MetrrGuard: parses hosts and Adblock-style DNS rules and matches domains against them."
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+regex = "1.13"
+rustc-hash = "2.1"

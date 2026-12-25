@@ -1,0 +1,31 @@
+{
+  "name": "metrrguard",
+  "productName": "MetrrGuard",
+  "version": "0.2.2",
+  "description": "Free system-wide ad, tracker and malware blocker for Windows",
+  "main": "src/main.js",
+  "author": "RESRGE",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.resrge.metrrguard",
+    "productName": "MetrrGuard",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["src/**/*", "assets/**/*", "package.json"],
+    "win": {
+      "target": "dir",
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": true
+    },
+    "asar": true
+  }
+}

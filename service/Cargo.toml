@@ -1,0 +1,37 @@
+[package]
+name = "metrrguard-dns"
+description = "MetrrGuard DNS filtering service: local resolver, Windows service host, query log and control API."
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "metrrguard-dns"
+path = "src/main.rs"
+
+[dependencies]
+metrrguard-engine = { path = "../engine" }
+anyhow = "1"
+arc-swap = "1.9"
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
+clap = { version = "4.6", features = ["derive"] }
+futures-util = { version = "0.3", default-features = false }
+getrandom = "0.3"
+hickory-proto = { version = "0.26", default-features = false, features = ["std"] }
+lru = "0.19"
+parking_lot = "0.12"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "http2", "gzip"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "net", "time", "io-util", "sync", "signal", "fs"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+toml = "1.2"
+tracing = "0.1"
+tracing-appender = "0.2"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-service = "0.8"
+ferrisetw = "1.2"
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_Threading"] }

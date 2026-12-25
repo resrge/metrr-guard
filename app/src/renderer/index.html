@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'"
+    />
+    <title>MetrrGuard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="../../assets/icon.png" alt="" />
+        <span>MetrrGuard</span>
+      </div>
+      <nav id="nav">
+        <a data-page="overview" class="active"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zm0 7h6v-5H4zm8 0h8v-9h-8zm0-16v5h8V4z"/></svg>Overview</a>
+        <a data-page="log"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>Query log</a>
+        <a data-page="lists"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5zm0 4.2 4 1.5V11c0 3-1.7 5.9-4 7z"/></svg>Filter lists</a>
+        <a data-page="rules"><svg viewBox="0 0 24 24"><path d="m14.1 4.3 5.6 5.6-9.9 9.9H4.2v-5.6zm1.4-1.4 2-2 5.6 5.6-2 2z"/></svg>My rules</a>
+        <a data-page="settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.9a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>Settings</a>
+      </nav>
+      <div class="side-foot">
+        <div id="side-status" class="pill down"><i></i><span>Connecting…</span></div>
+        <div id="side-version" class="muted small"></div>
+      </div>
+    </aside>
+
+    <main>
+      <div id="banner"></div>
+      <section id="page"></section>
+    </main>
+
+    <div id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

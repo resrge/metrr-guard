@@ -1,0 +1,52 @@
+# MetrrGuard settings. The MetrrGuard app changes these for you; you can also edit
+# this file by hand and restart the "MetrrGuard DNS Filter" service.
+
+# Where to answer DNS. Port 53 needs administrator rights (the service has them).
+listen = ["127.0.0.1:53", "[::1]:53"]
+
+protection_enabled = true
+
+# What a blocked lookup gets back:
+#   "zero"     = 0.0.0.0 / :: (apps fail fast, recommended)
+#   "nxdomain" = "this domain doesn't exist"
+block_response = "zero"
+blocked_ttl = 10            # seconds clients may cache a block
+
+cache_size = 20000          # answers kept in memory
+log_queries = true          # keep the query log
+log_retention_days = 7
+firefox_canary = true       # stop Firefox switching itself to DNS-over-HTTPS
+
+# As a Windows service, point network adapters at MetrrGuard and restore them on stop.
+manage_system_dns = true
+# Adapters whose name or description contains one of these are left alone (VPNs, VMs).
+dns_exclude_adapters = ["proton", "wireguard", "wintun", "tap-windows", "openvpn", "vpn", "hyper-v", "vethernet", "virtualbox", "vmware", "loopback", "bluetooth", "zerotier", "tailscale"]
+
+api_listen = "127.0.0.1:47853"   # control API for the MetrrGuard app (local only)
+
+lists_dir = "lists"
+user_rules = "user-rules.txt"
+update_interval_hours = 24
+upstream_timeout_ms = 3000
+
+# Upstreams are tried in order; the next one is used if one fails.
+# `bootstrap` IPs let MetrrGuard reach the DoH server without a DNS lookup.
+[[upstream]]
+name = "Quad9"
+url = "https://dns.quad9.net/dns-query"
+bootstrap = ["9.9.9.9", "149.112.112.112"]
+
+[[upstream]]
+name = "Cloudflare"
+url = "https://cloudflare-dns.com/dns-query"
+bootstrap = ["1.1.1.1", "1.0.0.1"]
+
+[[list]]
+name = "HaGeZi Pro"
+url = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt"
+enabled = true
+
+[[list]]
+name = "HaGeZi Threat Intelligence Feeds"
+url = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.mini.txt"
+enabled = true

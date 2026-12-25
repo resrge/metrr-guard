@@ -1,0 +1,10 @@
+/target
+/dist
+/build.log
+/app/node_modules
+/app/dist
+/tests/lists/
+/tests/querylog.db*
+/tests/api.token
+*.tmp
+*.etag

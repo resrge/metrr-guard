@@ -1,0 +1,17 @@
+listen = ["127.0.0.1:5353"]
+api_listen = "127.0.0.1:47853"
+upstream_timeout_ms = 1500
+update_interval_hours = 100000
+user_rules = "test-user-rules.txt"
+
+[[upstream]]
+name = "Broken DoH"
+url = "https://127.0.0.1:9/dns-query"
+
+[[upstream]]
+name = "Mock"
+url = "udp://127.0.0.1:5399"
+
+[[list]]
+name = "HaGeZi Pro"
+path = "lists/hagezi-pro.txt"   # put HaGeZi Pro (adblock/pro.txt) here first
