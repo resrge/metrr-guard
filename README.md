@@ -55,10 +55,14 @@ The installer ends up in `dist\`.
 
 ### Releasing your own fork
 
-This project isn't taking contributions, but you're welcome to fork it and release your own version. Before you do:
+This project isn't taking contributions, but you're welcome to fork it and release your own version under the same license. Before you do:
 
 - Set `UPDATE_REPO` in `app/src/main.js` to your repo. Otherwise your users will be offered this project's updates instead of yours.
 - Give it its own name, and a new `AppId` in `installer/metrrguard.iss`, so the two don't install over each other.
+
+## License
+
+Copyright (C) 2026 RESRGE. MetrrGuard is free software under the [GNU General Public License](LICENSE), version 3 or any later version. You can use, change and share it. If you share your own version, you have to share its source code under the same license. It comes with no warranty.
 
 ## Credits
 

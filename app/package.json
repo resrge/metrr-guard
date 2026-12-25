@@ -5,7 +5,7 @@
   "description": "Free system-wide ad, tracker and malware blocker for Windows",
   "main": "src/main.js",
   "author": "RESRGE",
-  "license": "UNLICENSED",
+  "license": "GPL-3.0-or-later",
   "private": true,
   "scripts": {
     "start": "electron .",

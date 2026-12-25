@@ -3,6 +3,7 @@ name = "metrrguard-dns"
 description = "MetrrGuard DNS filtering service: local resolver, Windows service host, query log and control API."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 
 [[bin]]
 name = "metrrguard-dns"
